@@ -8,9 +8,9 @@
 %global author LizardByte
 %global source Sunshine
 %global sourcerepo https://github.com/SunshineStream/Sunshine
-%global tag v2026.1214.917
-%global commit 0ed8e057611873a73e74a2e8653c4405a074b518
-%global version 2026.1214.917
+%global tag v2026.1216.54335
+%global commit 62e42f6f6ba3c4c25d4f5e0f6f402f6bec11f67c
+%global version 2026.1216.54335
 %global releasetype beta
 
 # Copr repo
