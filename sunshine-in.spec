@@ -124,26 +124,21 @@ git apply -v %{coprdir}/patches/%{releasetype}/*.patch
 cd %{_builddir}
 
 %build
-cd %{sourcedir}
-
 export BRANCH=master
 export BUILD_VERSION=v%{version}
 export COMMIT=%{commit}
 
 cmake_args=(
-  "-B=build"
-  "-G=Unix Makefiles"
-  "-S=."
   "-DCMAKE_BUILD_TYPE=Release"
   "-DSUNSHINE_PUBLISHER_NAME=copr:pvermeer:sunshine"
   "-DSUNSHINE_PUBLISHER_WEBSITE=https://copr.fedorainfracloud.org/coprs/pvermeer/sunshine"
   "-DSUNSHINE_PUBLISHER_ISSUE_URL=https://github.com/PVermeer/copr_sunshine/issues"
-  "-DCMAKE_INSTALL_PREFIX=%{_prefix}"
   "-DSUNSHINE_ASSETS_DIR=%{_datadir}/sunshine"
   "-DSUNSHINE_EXECUTABLE_PATH=%{_bindir}/sunshine"
   "-DBUILD_DOCS=OFF"
   "-DBUILD_TESTS=OFF"
   "-DBUILD_WERROR=OFF"
+  "-DBUILD_SHARED_LIBS=OFF"
   "-DBOOST_USE_STATIC=OFF"
   "-DSUNSHINE_ENABLE_X11=ON"
   "-DSUNSHINE_ENABLE_WAYLAND=ON"
@@ -157,12 +152,11 @@ cmake_args=(
   "-DCMAKE_CUDA_HOST_COMPILER=%{cudadir}/bin/%{_arch}-conda-linux-gnu-g++"
   "-DSUNSHINE_CUDA_LIBRARY_PATH=%{cudadir}/lib"
 )
-cmake "${cmake_args[@]}"
-make -j$(nproc) -C "build"
+%cmake "${cmake_args[@]}" %{sourcedir}
+%cmake_build
 
 %install
-cd %{sourcedir}/build
-%make_install
+%cmake_install
 
 # Keep old service with symlink
 if [ ! -f %{buildroot}%{_userunitdir}/%{service_alias} ] \
