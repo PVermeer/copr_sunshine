@@ -101,11 +101,21 @@ micromamba create -y -p %{cudadir} conda-forge::cuda-nvcc
 %if 0%{?with_local}
   mkdir -p %{coprdir}
   cp -r %{_topdir}/SOURCES/. %{coprdir}
+
+  # Check for prefetched repo's -> significantly speeds up prep when testing
+  mkdir -p %{sourcedir}
+  if [ "%{releasetype}" = "stable" ] && [ -d %{_topdir}/SOURCES/Sunshine-stable ]; then
+    cp -r %{_topdir}/SOURCES/Sunshine-stable/. %{sourcedir}
+  elif [ "%{releasetype}" = "beta" ] && [ -d %{_topdir}/SOURCES/Sunshine-beta ]; then
+    cp -r %{_topdir}/SOURCES/Sunshine-beta/. %{sourcedir}
+  fi
 %else
   git clone --branch %{coprbranch} --single-branch --depth=1 %{coprrepo} %{coprdir}
 %endif
+if [ ! -d %{sourcedir}/.git ]; then
+  git clone --depth=1 --no-checkout %{sourcerepo} %{sourcedir}
+fi
 
-git clone --depth=1 --no-checkout %{sourcerepo} %{sourcedir}
 cd %{sourcedir}
 git fetch --depth=1 origin %{commit}
 git reset --hard %{commit}
