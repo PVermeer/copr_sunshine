@@ -7,16 +7,16 @@
 # Source repo
 %global author LizardByte
 %global source Sunshine
-%global sourcerepo https://github.com/LizardByte/Sunshine
-%global tag v2026.1018.5342
-%global commit 3d6e1d6008bd4a24906283ab25fcd0becc0a1c07
-%global version 2026.1018.5342
+%global sourcerepo https://github.com/SunshineStream/Sunshine
+%global tag v2026.1227.43211
+%global commit c3b0557a244d398f4d3254bf086e66da9083f7ae
+%global version 2026.1227.43211
 %global releasetype beta
 
 # Copr repo
 %global coprrepo https://github.com/PVermeer/copr_sunshine
 %global coprsource copr_sunshine
-%global coprbranch testing
+%global coprbranch main
 
 # Issues ⤵
 %undefine _hardened_build
